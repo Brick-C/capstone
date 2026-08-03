@@ -1,0 +1,46 @@
+======================================================================
+DATA CLEANING AND SPLITTING REPORT (v4)
+======================================================================
+
+DYNAMIC (dynamic_raw):
+  Total / Valid / Failed : 5764 / 5713 / 51
+  Train/Val/Test signers : [1, 3, 5, 8, 9, 11, 12, 13] / [4, 10] / [2, 6, 15]
+  Avg hand-detection %   : 48.8%
+  train  clips           : 3529
+  val    clips           : 875
+  test   clips           : 1309
+
+STATIC (static_raw2 / BDSL131):
+  Total / Valid / Failed       : 10325 / 10325 / 0
+  Likely-duplicate images      : 6164 (59.7%)
+  train  images                : 6850
+  val    images                : 1076
+  test   images                : 2399
+
+All paths in manifests are RELATIVE to PROJECT_ROOT:
+  C:\Projects\Capstone
+
+Output files:
+  manifests/dynamic\class_distribution.csv
+  manifests/dynamic\dynamic_manifest.csv
+  manifests/dynamic\dynamic_statistics.csv
+  manifests/dynamic\signer_split_assignment.json
+  manifests/dynamic\test.csv
+  manifests/dynamic\train.csv
+  manifests/dynamic\val.csv
+  manifests/static\class_distribution.csv
+  manifests/static\static_manifest.csv
+  manifests/static\test.csv
+  manifests/static\train.csv
+  manifests/static\val.csv
+  metadata/dynamic_index_to_label.json
+  metadata/dynamic_label_to_index.json
+  metadata/static_index_to_label.json
+  metadata/static_label_to_index.json
+  metadata/union_index_to_label.json
+  metadata/union_label_to_index.json
+
+======================================================================
+NEXT STEP: 02_Feature_Extraction.ipynb
+Resolve paths with: PROJECT_ROOT / row["filepath"]  (or use to_abs() above)
+======================================================================

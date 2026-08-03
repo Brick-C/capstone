@@ -1,0 +1,67 @@
+#For .old_env
+pip install mediapipe==0.10.21
+
+
+#For .new_env
+pip install numpy==1.26.4 pandas==2.2.0 tensorflow==2.15.1 scikit-learn==1.4.2 matplotlib==3.8.4
+pip install opencv-python --no-deps
+pip install jax==0.4.18 jaxlib==0.4.18 opencv-contrib-python==4.13.0.92 sounddevice==0.5.5 sentencepiece==0.2.2 attrs==23.2.0
+
+# 1) Uninstall numpy and problematic cv2 packages
+python -m pip uninstall -y numpy opencv-python opencv-contrib-python mediapipe jax jaxlib
+
+# 2) Reinstall compatible numpy and core packages
+python -m pip install --upgrade pip
+python -m pip install numpy==1.26.4 tensorflow==2.15.1 pandas==2.2.0 scikit-learn==1.4.2 matplotlib==3.8.4
+
+# 3) Install opencv without letting pip change numpy
+python -m pip install opencv-python==4.13.0.92 --no-deps
+
+# 4) Install mediapipe without pulling optional heavy deps (prevents jaxlib attempts)
+python -m pip install mediapipe==0.10.21 --no-deps
+
+# 5) Install mediapipe runtime deps (exclude jax/jaxlib unless you need them)
+python -m pip install opencv-contrib-python==4.13.0.92 sounddevice==0.5.5 sentencepiece==0.2.2 attrs==23.2.0 ml-dtypes==0.5.4
+
+
+
+# 0. Optional: upgrade pip to reduce resolver oddities
+python -m pip install --upgrade pip
+
+# 1. Uninstall conflicting packages
+python -m pip uninstall -y numpy opencv-python opencv-contrib-python mediapipe jax jaxlib ml-dtypes
+
+# 2. Clear pip cache to avoid reusing broken wheels
+python -m pip cache purge
+
+# 3. Install compatible core stack (NumPy first)
+python -m pip install numpy==1.26.4
+python -m pip install tensorflow==2.15.1 pandas==2.2.0 scikit-learn==1.4.2 matplotlib==3.8.4
+
+# 4. Install opencv without letting pip change numpy
+python -m pip install opencv-python==4.13.0.92 --no-deps
+
+# 5. Install mediapipe without optional heavy deps (prevents jax/jaxlib attempts)
+python -m pip install mediapipe==0.10.21 --no-deps
+
+# 6. Install MediaPipe runtime dependencies (exclude jax/jaxlib)
+python -m pip install opencv-contrib-python==4.13.0.92 sounddevice==0.5.5 sentencepiece==0.2.2 attrs==23.2.0 ml-dtypes==0.3.2
+
+# 7. Verify environment and check for conflicts
+python - <<'PY'
+import sys, numpy as np, tensorflow as tf, pandas as pd, cv2
+import importlib
+print("python", sys.version.split()[0])
+print("numpy", np.__version__)
+print("tensorflow", tf.__version__)
+print("pandas", pd.__version__)
+print("cv2", cv2.__version__)
+try:
+    import mediapipe as mp
+    print("mediapipe", mp.__version__)
+except Exception as e:
+    print("mediapipe import error:", type(e).__name__, e)
+PY
+
+# 8. Run pip check to surface remaining dependency conflicts
+python -m pip check

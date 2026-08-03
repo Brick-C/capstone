@@ -1,0 +1,9 @@
+datasets
+pilot_test
+.old_env
+.new_env
+static_cropped
+/models/
+models
+/processed/
+processed
