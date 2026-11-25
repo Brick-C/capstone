@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BdSL recogniser</title>
+<style>
+  @font-face { font-family: "NotoBn"; src: url("/fonts/NotoSansBengali-Regular.ttf"); }
+  :root { --bg: #ffffff; --fg: #15181d; --muted: #5b6573; --accent: #1b6ef3; --panel: #f1f3f6; --warn: #a15c00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #101317; --fg: #eef1f5; --muted: #9aa5b4; --accent: #6aa3ff; --panel: #1b2027; --warn: #ffb454; } }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, "NotoBn", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.1rem; margin: 0 0 8px; }
+  #status, #stats { color: var(--muted); font-size: .9rem; min-height: 1.3em; margin: 4px 0; }
+  #word { font-family: "NotoBn", system-ui, sans-serif; font-size: clamp(3rem, 18vw, 6rem); line-height: 1.25; text-align: center; padding: 18px 8px; background: var(--panel); border-radius: 12px; min-height: 1.3em; margin: 12px 0 4px; }
+  #roman { text-align: center; color: var(--muted); min-height: 1.4em; }
+  #history { font-family: "NotoBn", system-ui, sans-serif; font-size: 1.4rem; text-align: center; margin: 10px 0; min-height: 1.5em; word-break: break-word; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  button { font: inherit; padding: 12px 20px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; min-width: 96px; }
+  button:disabled { opacity: .45; }
+  #stop { background: var(--panel); color: var(--fg); }
+  .warn { color: var(--warn); font-size: .9rem; margin: 6px 0; }
+  .note { color: var(--muted); font-size: .9rem; margin: 6px 0; }
+  label { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BdSL recogniser (runs on this phone, camera on the Pi)</h1>
+  <div class="row"><button id="start">Start</button><button id="stop" disabled>Stop</button></div>
+  <div id="status">Tap Start. The first start downloads the recognition engine from the Pi.</div>
+  <div id="word" lang="bn"></div>
+  <div id="roman"></div>
+  <div id="history" lang="bn"></div>
+  <div id="stats"></div>
+  <div class="warn" id="slow" hidden>This phone is processing fewer than about 24 frames per second. The model was trained on 30 fps video, so recognition gets worse the slower it runs. Try the GPU option (add ?gpu=1 to the address) or a faster phone.</div>
+  <div class="warn" id="audiohint" hidden>The browser blocked sound. Tap Start again, or check the phone is not on silent.</div>
+  <div id="pispeaker" class="note" hidden>The words are played on the Pi's speaker, so this phone is muted. Untick mute to hear them here as well.</div>
+  <div class="row"><label><input type="checkbox" id="mute"> mute</label><label>volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"></label></div>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

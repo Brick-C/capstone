@@ -1,0 +1,16 @@
+[Unit]
+Description=BdSL phone-offload server (camera stream and OLED)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hanaf1bro
+WorkingDirectory=/home/hanaf1bro/bdsl
+ExecStart=/home/hanaf1bro/bdsl-env/bin/python -u pi_web_server.py --root web_dist --rotate180 --oled --oled-bangla
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

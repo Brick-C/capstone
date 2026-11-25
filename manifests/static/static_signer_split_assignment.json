@@ -1,0 +1,13 @@
+{
+  "train_signers": [
+    1,
+    3,
+    4
+  ],
+  "val_signers": [
+    2
+  ],
+  "test_signers": [
+    5
+  ]
+}

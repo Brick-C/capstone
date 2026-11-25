@@ -1,0 +1,3 @@
+node_modules/
+__pycache__/
+tests/_e2e/

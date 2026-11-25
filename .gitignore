@@ -7,3 +7,18 @@ static_cropped
 models
 /processed/
 processed
+
+# private notes and report drafts (kept locally, not pushed)
+/.claude/
+/Capstone2026-report/
+/current-chat-context.txt
+/Device_Explained.md
+/Hardware.md
+/Pi Zero 2W Setup — BdSL Phase 5b Benchmarking.md
+/Pi Zero 2W Setup - BdSL Phase 5b Benchmarking v2.md
+/Pi Zero 2W Setup - BdSL Phase 5b Benchmarking v3.md
+/PI_Measurement.md
+/Structure of the Capstone Report and Mapping to CLOs.docx.pdf
+
+# python bytecode
+__pycache__/
